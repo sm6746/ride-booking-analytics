@@ -1,0 +1,15 @@
+{
+  "total_records": 72000,
+  "total_completed": 54686,
+  "total_cancelled": 16321,
+  "cancellation_rate_pct": 22.67,
+  "total_revenue_usd": 2602579.42,
+  "avg_fare_usd": 47.59,
+  "avg_distance_km": 12.27,
+  "avg_driver_eta_min": 13.44,
+  "avg_driver_rating": 4.0,
+  "unique_customers": 17689,
+  "unique_drivers": 5000,
+  "cities_covered": 20,
+  "generated_at": "2026-08-05T11:08:06.241427"
+}

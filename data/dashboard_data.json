@@ -1,0 +1,1519 @@
+{
+  "generated_at": "2026-08-05T11:08:10.578796",
+  "kpis": {
+    "total_bookings": 72000,
+    "completed_rides": 54686,
+    "cancelled_rides": 16321,
+    "cancellation_rate_pct": 22.67,
+    "total_revenue_usd": 2780289.6,
+    "avg_fare_usd": 47.59,
+    "avg_eta_min": 13.44,
+    "avg_driver_rating": 4.0,
+    "unique_customers": 17689,
+    "active_drivers": 5000,
+    "avg_distance_km": 12.27,
+    "total_tips_usd": 177710.18
+  },
+  "monthly_revenue": [
+    {
+      "period": "2023-01",
+      "revenue": 117122.17,
+      "rides": 2316,
+      "cancelled": 710,
+      "mom_growth_pct": 0.0
+    },
+    {
+      "period": "2023-02",
+      "revenue": 107575.51,
+      "rides": 2041,
+      "cancelled": 662,
+      "mom_growth_pct": -8.15
+    },
+    {
+      "period": "2023-03",
+      "revenue": 114906.08,
+      "rides": 2304,
+      "cancelled": 658,
+      "mom_growth_pct": 6.81
+    },
+    {
+      "period": "2023-04",
+      "revenue": 117813.33,
+      "rides": 2289,
+      "cancelled": 727,
+      "mom_growth_pct": 2.53
+    },
+    {
+      "period": "2023-05",
+      "revenue": 116118.58,
+      "rides": 2324,
+      "cancelled": 689,
+      "mom_growth_pct": -1.44
+    },
+    {
+      "period": "2023-06",
+      "revenue": 114477.16,
+      "rides": 2224,
+      "cancelled": 658,
+      "mom_growth_pct": -1.41
+    },
+    {
+      "period": "2023-07",
+      "revenue": 109713.43,
+      "rides": 2248,
+      "cancelled": 705,
+      "mom_growth_pct": -4.16
+    },
+    {
+      "period": "2023-08",
+      "revenue": 119970.13,
+      "rides": 2299,
+      "cancelled": 701,
+      "mom_growth_pct": 9.35
+    },
+    {
+      "period": "2023-09",
+      "revenue": 115998.41,
+      "rides": 2291,
+      "cancelled": 664,
+      "mom_growth_pct": -3.31
+    },
+    {
+      "period": "2023-10",
+      "revenue": 119761.23,
+      "rides": 2344,
+      "cancelled": 681,
+      "mom_growth_pct": 3.24
+    },
+    {
+      "period": "2023-11",
+      "revenue": 116049.88,
+      "rides": 2231,
+      "cancelled": 653,
+      "mom_growth_pct": -3.1
+    },
+    {
+      "period": "2023-12",
+      "revenue": 121623.68,
+      "rides": 2404,
+      "cancelled": 686,
+      "mom_growth_pct": 4.8
+    },
+    {
+      "period": "2024-01",
+      "revenue": 112872.07,
+      "rides": 2276,
+      "cancelled": 690,
+      "mom_growth_pct": -7.2
+    },
+    {
+      "period": "2024-02",
+      "revenue": 110781.24,
+      "rides": 2169,
+      "cancelled": 648,
+      "mom_growth_pct": -1.85
+    },
+    {
+      "period": "2024-03",
+      "revenue": 118409.63,
+      "rides": 2346,
+      "cancelled": 726,
+      "mom_growth_pct": 6.89
+    },
+    {
+      "period": "2024-04",
+      "revenue": 119679.49,
+      "rides": 2340,
+      "cancelled": 678,
+      "mom_growth_pct": 1.07
+    },
+    {
+      "period": "2024-05",
+      "revenue": 116705.64,
+      "rides": 2296,
+      "cancelled": 668,
+      "mom_growth_pct": -2.48
+    },
+    {
+      "period": "2024-06",
+      "revenue": 117400.45,
+      "rides": 2254,
+      "cancelled": 659,
+      "mom_growth_pct": 0.6
+    },
+    {
+      "period": "2024-07",
+      "revenue": 113868.06,
+      "rides": 2270,
+      "cancelled": 684,
+      "mom_growth_pct": -3.01
+    },
+    {
+      "period": "2024-08",
+      "revenue": 124413.01,
+      "rides": 2336,
+      "cancelled": 679,
+      "mom_growth_pct": 9.26
+    },
+    {
+      "period": "2024-09",
+      "revenue": 115851.91,
+      "rides": 2306,
+      "cancelled": 683,
+      "mom_growth_pct": -6.88
+    },
+    {
+      "period": "2024-10",
+      "revenue": 116416.64,
+      "rides": 2326,
+      "cancelled": 701,
+      "mom_growth_pct": 0.49
+    },
+    {
+      "period": "2024-11",
+      "revenue": 112269.09,
+      "rides": 2194,
+      "cancelled": 658,
+      "mom_growth_pct": -3.56
+    },
+    {
+      "period": "2024-12",
+      "revenue": 110492.78,
+      "rides": 2258,
+      "cancelled": 653,
+      "mom_growth_pct": -1.58
+    }
+  ],
+  "city_revenue": [
+    {
+      "city": "San Diego",
+      "total_revenue_usd": 144151.57,
+      "completed_rides": 2784,
+      "cancelled_rides": 814,
+      "cancellation_rate": 22.62,
+      "avg_rating": 3.99
+    },
+    {
+      "city": "Fort Worth",
+      "total_revenue_usd": 143153.49,
+      "completed_rides": 2767,
+      "cancelled_rides": 841,
+      "cancellation_rate": 23.31,
+      "avg_rating": 4.01
+    },
+    {
+      "city": "Nashville",
+      "total_revenue_usd": 142259.28,
+      "completed_rides": 2773,
+      "cancelled_rides": 800,
+      "cancellation_rate": 22.39,
+      "avg_rating": 3.98
+    },
+    {
+      "city": "Jacksonville",
+      "total_revenue_usd": 141575.58,
+      "completed_rides": 2815,
+      "cancelled_rides": 818,
+      "cancellation_rate": 22.52,
+      "avg_rating": 4.0
+    },
+    {
+      "city": "San Jose",
+      "total_revenue_usd": 141454.66,
+      "completed_rides": 2738,
+      "cancelled_rides": 760,
+      "cancellation_rate": 21.73,
+      "avg_rating": 4.02
+    },
+    {
+      "city": "Los Angeles",
+      "total_revenue_usd": 140910.99,
+      "completed_rides": 2811,
+      "cancelled_rides": 839,
+      "cancellation_rate": 22.99,
+      "avg_rating": 4.01
+    },
+    {
+      "city": "Dallas",
+      "total_revenue_usd": 140779.45,
+      "completed_rides": 2722,
+      "cancelled_rides": 786,
+      "cancellation_rate": 22.41,
+      "avg_rating": 3.98
+    },
+    {
+      "city": "Indianapolis",
+      "total_revenue_usd": 140473.05,
+      "completed_rides": 2738,
+      "cancelled_rides": 829,
+      "cancellation_rate": 23.24,
+      "avg_rating": 4.01
+    },
+    {
+      "city": "Columbus",
+      "total_revenue_usd": 140168.29,
+      "completed_rides": 2692,
+      "cancelled_rides": 802,
+      "cancellation_rate": 22.95,
+      "avg_rating": 4.0
+    },
+    {
+      "city": "Charlotte",
+      "total_revenue_usd": 140050.75,
+      "completed_rides": 2791,
+      "cancelled_rides": 841,
+      "cancellation_rate": 23.16,
+      "avg_rating": 4.02
+    }
+  ],
+  "ride_type_breakdown": [
+    {
+      "ride_type": "SUV",
+      "total_revenue_usd": 701535.75,
+      "completed_rides": 9023,
+      "cancellation_rate": 23.07,
+      "avg_fare_usd": 72.84,
+      "avg_rating": 3.99,
+      "revenue_share_pct": 25.23
+    },
+    {
+      "ride_type": "XL",
+      "total_revenue_usd": 613478.55,
+      "completed_rides": 9095,
+      "cancellation_rate": 23.11,
+      "avg_fare_usd": 63.2,
+      "avg_rating": 4.0,
+      "revenue_share_pct": 22.07
+    },
+    {
+      "ride_type": "Premium",
+      "total_revenue_usd": 610520.84,
+      "completed_rides": 9164,
+      "cancellation_rate": 23.28,
+      "avg_fare_usd": 62.33,
+      "avg_rating": 4.0,
+      "revenue_share_pct": 21.96
+    },
+    {
+      "ride_type": "Electric",
+      "total_revenue_usd": 381889.02,
+      "completed_rides": 9174,
+      "cancellation_rate": 23.13,
+      "avg_fare_usd": 38.93,
+      "avg_rating": 4.0,
+      "revenue_share_pct": 13.74
+    },
+    {
+      "ride_type": "Standard",
+      "total_revenue_usd": 291103.22,
+      "completed_rides": 9252,
+      "cancellation_rate": 22.83,
+      "avg_fare_usd": 29.41,
+      "avg_rating": 4.01,
+      "revenue_share_pct": 10.47
+    },
+    {
+      "ride_type": "Moto",
+      "total_revenue_usd": 181762.22,
+      "completed_rides": 8978,
+      "cancellation_rate": 22.48,
+      "avg_fare_usd": 18.96,
+      "avg_rating": 4.0,
+      "revenue_share_pct": 6.54
+    }
+  ],
+  "eta_buckets": [
+    {
+      "eta_bucket": "0-5 min",
+      "total_bookings": 5101,
+      "cancellation_rate": 12.49,
+      "avg_rating": 4.01
+    },
+    {
+      "eta_bucket": "6-10 min",
+      "total_bookings": 19219,
+      "cancellation_rate": 17.33,
+      "avg_rating": 4.0
+    },
+    {
+      "eta_bucket": "11-15 min",
+      "total_bookings": 22694,
+      "cancellation_rate": 21.83,
+      "avg_rating": 4.0
+    },
+    {
+      "eta_bucket": "16-20 min",
+      "total_bookings": 15034,
+      "cancellation_rate": 27.75,
+      "avg_rating": 4.01
+    },
+    {
+      "eta_bucket": "21+ min",
+      "total_bookings": 8959,
+      "cancellation_rate": 36.03,
+      "avg_rating": 4.0
+    }
+  ],
+  "customer_segments": [
+    {
+      "segment": "Regular",
+      "customer_count": 15516,
+      "total_revenue_usd": 1378279.76,
+      "avg_ltv_usd": 88.83,
+      "avg_bookings": 2.28,
+      "revenue_share_pct": 49.57
+    },
+    {
+      "segment": "New",
+      "customer_count": 8825,
+      "total_revenue_usd": 483907.73,
+      "avg_ltv_usd": 54.83,
+      "avg_bookings": 1.35,
+      "revenue_share_pct": 17.4
+    },
+    {
+      "segment": "Premium",
+      "customer_count": 8799,
+      "total_revenue_usd": 459922.0,
+      "avg_ltv_usd": 52.27,
+      "avg_bookings": 1.35,
+      "revenue_share_pct": 16.54
+    },
+    {
+      "segment": "Corporate",
+      "customer_count": 8766,
+      "total_revenue_usd": 458180.11,
+      "avg_ltv_usd": 52.27,
+      "avg_bookings": 1.34,
+      "revenue_share_pct": 16.48
+    }
+  ],
+  "hourly_heatmap": [
+    {
+      "day": "Monday",
+      "hour": 0,
+      "rides": 332,
+      "revenue": 17217.08
+    },
+    {
+      "day": "Monday",
+      "hour": 1,
+      "rides": 356,
+      "revenue": 17818.89
+    },
+    {
+      "day": "Monday",
+      "hour": 2,
+      "rides": 352,
+      "revenue": 17909.63
+    },
+    {
+      "day": "Monday",
+      "hour": 3,
+      "rides": 339,
+      "revenue": 17849.17
+    },
+    {
+      "day": "Monday",
+      "hour": 4,
+      "rides": 340,
+      "revenue": 18936.1
+    },
+    {
+      "day": "Monday",
+      "hour": 5,
+      "rides": 328,
+      "revenue": 16645.58
+    },
+    {
+      "day": "Monday",
+      "hour": 6,
+      "rides": 346,
+      "revenue": 16466.79
+    },
+    {
+      "day": "Monday",
+      "hour": 7,
+      "rides": 330,
+      "revenue": 15380.5
+    },
+    {
+      "day": "Monday",
+      "hour": 8,
+      "rides": 321,
+      "revenue": 16844.49
+    },
+    {
+      "day": "Monday",
+      "hour": 9,
+      "rides": 317,
+      "revenue": 15757.69
+    },
+    {
+      "day": "Monday",
+      "hour": 10,
+      "rides": 364,
+      "revenue": 18600.9
+    },
+    {
+      "day": "Monday",
+      "hour": 11,
+      "rides": 351,
+      "revenue": 18640.59
+    },
+    {
+      "day": "Monday",
+      "hour": 12,
+      "rides": 330,
+      "revenue": 16435.27
+    },
+    {
+      "day": "Monday",
+      "hour": 13,
+      "rides": 307,
+      "revenue": 15433.02
+    },
+    {
+      "day": "Monday",
+      "hour": 14,
+      "rides": 339,
+      "revenue": 16521.08
+    },
+    {
+      "day": "Monday",
+      "hour": 15,
+      "rides": 285,
+      "revenue": 15207.62
+    },
+    {
+      "day": "Monday",
+      "hour": 16,
+      "rides": 304,
+      "revenue": 15345.71
+    },
+    {
+      "day": "Monday",
+      "hour": 17,
+      "rides": 282,
+      "revenue": 14464.38
+    },
+    {
+      "day": "Monday",
+      "hour": 18,
+      "rides": 338,
+      "revenue": 16750.54
+    },
+    {
+      "day": "Monday",
+      "hour": 19,
+      "rides": 315,
+      "revenue": 16037.46
+    },
+    {
+      "day": "Monday",
+      "hour": 20,
+      "rides": 322,
+      "revenue": 16847.55
+    },
+    {
+      "day": "Monday",
+      "hour": 21,
+      "rides": 299,
+      "revenue": 15543.07
+    },
+    {
+      "day": "Monday",
+      "hour": 22,
+      "rides": 320,
+      "revenue": 17860.44
+    },
+    {
+      "day": "Monday",
+      "hour": 23,
+      "rides": 338,
+      "revenue": 17836.06
+    },
+    {
+      "day": "Tuesday",
+      "hour": 0,
+      "rides": 316,
+      "revenue": 16245.58
+    },
+    {
+      "day": "Tuesday",
+      "hour": 1,
+      "rides": 307,
+      "revenue": 14076.91
+    },
+    {
+      "day": "Tuesday",
+      "hour": 2,
+      "rides": 318,
+      "revenue": 15622.66
+    },
+    {
+      "day": "Tuesday",
+      "hour": 3,
+      "rides": 350,
+      "revenue": 17660.55
+    },
+    {
+      "day": "Tuesday",
+      "hour": 4,
+      "rides": 304,
+      "revenue": 16358.26
+    },
+    {
+      "day": "Tuesday",
+      "hour": 5,
+      "rides": 321,
+      "revenue": 16268.3
+    },
+    {
+      "day": "Tuesday",
+      "hour": 6,
+      "rides": 320,
+      "revenue": 16439.11
+    },
+    {
+      "day": "Tuesday",
+      "hour": 7,
+      "rides": 337,
+      "revenue": 16345.03
+    },
+    {
+      "day": "Tuesday",
+      "hour": 8,
+      "rides": 336,
+      "revenue": 17792.57
+    },
+    {
+      "day": "Tuesday",
+      "hour": 9,
+      "rides": 319,
+      "revenue": 17945.75
+    },
+    {
+      "day": "Tuesday",
+      "hour": 10,
+      "rides": 322,
+      "revenue": 17441.86
+    },
+    {
+      "day": "Tuesday",
+      "hour": 11,
+      "rides": 328,
+      "revenue": 15644.67
+    },
+    {
+      "day": "Tuesday",
+      "hour": 12,
+      "rides": 319,
+      "revenue": 17115.62
+    },
+    {
+      "day": "Tuesday",
+      "hour": 13,
+      "rides": 319,
+      "revenue": 16062.62
+    },
+    {
+      "day": "Tuesday",
+      "hour": 14,
+      "rides": 327,
+      "revenue": 16508.57
+    },
+    {
+      "day": "Tuesday",
+      "hour": 15,
+      "rides": 324,
+      "revenue": 16746.59
+    },
+    {
+      "day": "Tuesday",
+      "hour": 16,
+      "rides": 276,
+      "revenue": 14193.38
+    },
+    {
+      "day": "Tuesday",
+      "hour": 17,
+      "rides": 342,
+      "revenue": 16111.43
+    },
+    {
+      "day": "Tuesday",
+      "hour": 18,
+      "rides": 328,
+      "revenue": 14467.98
+    },
+    {
+      "day": "Tuesday",
+      "hour": 19,
+      "rides": 338,
+      "revenue": 16357.88
+    },
+    {
+      "day": "Tuesday",
+      "hour": 20,
+      "rides": 337,
+      "revenue": 17436.8
+    },
+    {
+      "day": "Tuesday",
+      "hour": 21,
+      "rides": 320,
+      "revenue": 16011.75
+    },
+    {
+      "day": "Tuesday",
+      "hour": 22,
+      "rides": 357,
+      "revenue": 17917.48
+    },
+    {
+      "day": "Tuesday",
+      "hour": 23,
+      "rides": 315,
+      "revenue": 14734.87
+    },
+    {
+      "day": "Wednesday",
+      "hour": 0,
+      "rides": 330,
+      "revenue": 16306.05
+    },
+    {
+      "day": "Wednesday",
+      "hour": 1,
+      "rides": 318,
+      "revenue": 16532.55
+    },
+    {
+      "day": "Wednesday",
+      "hour": 2,
+      "rides": 358,
+      "revenue": 19331.09
+    },
+    {
+      "day": "Wednesday",
+      "hour": 3,
+      "rides": 338,
+      "revenue": 17841.03
+    },
+    {
+      "day": "Wednesday",
+      "hour": 4,
+      "rides": 339,
+      "revenue": 17534.75
+    },
+    {
+      "day": "Wednesday",
+      "hour": 5,
+      "rides": 321,
+      "revenue": 16321.18
+    },
+    {
+      "day": "Wednesday",
+      "hour": 6,
+      "rides": 350,
+      "revenue": 17064.81
+    },
+    {
+      "day": "Wednesday",
+      "hour": 7,
+      "rides": 348,
+      "revenue": 18450.48
+    },
+    {
+      "day": "Wednesday",
+      "hour": 8,
+      "rides": 325,
+      "revenue": 17096.88
+    },
+    {
+      "day": "Wednesday",
+      "hour": 9,
+      "rides": 352,
+      "revenue": 18360.57
+    },
+    {
+      "day": "Wednesday",
+      "hour": 10,
+      "rides": 316,
+      "revenue": 16828.75
+    },
+    {
+      "day": "Wednesday",
+      "hour": 11,
+      "rides": 310,
+      "revenue": 16976.18
+    },
+    {
+      "day": "Wednesday",
+      "hour": 12,
+      "rides": 326,
+      "revenue": 15249.99
+    },
+    {
+      "day": "Wednesday",
+      "hour": 13,
+      "rides": 328,
+      "revenue": 16812.38
+    },
+    {
+      "day": "Wednesday",
+      "hour": 14,
+      "rides": 341,
+      "revenue": 16175.47
+    },
+    {
+      "day": "Wednesday",
+      "hour": 15,
+      "rides": 313,
+      "revenue": 15216.36
+    },
+    {
+      "day": "Wednesday",
+      "hour": 16,
+      "rides": 332,
+      "revenue": 16840.01
+    },
+    {
+      "day": "Wednesday",
+      "hour": 17,
+      "rides": 335,
+      "revenue": 17387.08
+    },
+    {
+      "day": "Wednesday",
+      "hour": 18,
+      "rides": 343,
+      "revenue": 18734.79
+    },
+    {
+      "day": "Wednesday",
+      "hour": 19,
+      "rides": 326,
+      "revenue": 16496.71
+    },
+    {
+      "day": "Wednesday",
+      "hour": 20,
+      "rides": 293,
+      "revenue": 13136.81
+    },
+    {
+      "day": "Wednesday",
+      "hour": 21,
+      "rides": 347,
+      "revenue": 17019.42
+    },
+    {
+      "day": "Wednesday",
+      "hour": 22,
+      "rides": 328,
+      "revenue": 15908.39
+    },
+    {
+      "day": "Wednesday",
+      "hour": 23,
+      "rides": 334,
+      "revenue": 16582.6
+    },
+    {
+      "day": "Thursday",
+      "hour": 0,
+      "rides": 337,
+      "revenue": 19617.24
+    },
+    {
+      "day": "Thursday",
+      "hour": 1,
+      "rides": 336,
+      "revenue": 17315.77
+    },
+    {
+      "day": "Thursday",
+      "hour": 2,
+      "rides": 311,
+      "revenue": 15053.48
+    },
+    {
+      "day": "Thursday",
+      "hour": 3,
+      "rides": 325,
+      "revenue": 16910.0
+    },
+    {
+      "day": "Thursday",
+      "hour": 4,
+      "rides": 318,
+      "revenue": 14712.25
+    },
+    {
+      "day": "Thursday",
+      "hour": 5,
+      "rides": 343,
+      "revenue": 17127.52
+    },
+    {
+      "day": "Thursday",
+      "hour": 6,
+      "rides": 356,
+      "revenue": 18652.78
+    },
+    {
+      "day": "Thursday",
+      "hour": 7,
+      "rides": 292,
+      "revenue": 15621.15
+    },
+    {
+      "day": "Thursday",
+      "hour": 8,
+      "rides": 316,
+      "revenue": 16043.76
+    },
+    {
+      "day": "Thursday",
+      "hour": 9,
+      "rides": 336,
+      "revenue": 17562.9
+    },
+    {
+      "day": "Thursday",
+      "hour": 10,
+      "rides": 326,
+      "revenue": 16718.51
+    },
+    {
+      "day": "Thursday",
+      "hour": 11,
+      "rides": 328,
+      "revenue": 15821.59
+    },
+    {
+      "day": "Thursday",
+      "hour": 12,
+      "rides": 337,
+      "revenue": 17900.85
+    },
+    {
+      "day": "Thursday",
+      "hour": 13,
+      "rides": 329,
+      "revenue": 17067.32
+    },
+    {
+      "day": "Thursday",
+      "hour": 14,
+      "rides": 304,
+      "revenue": 15066.12
+    },
+    {
+      "day": "Thursday",
+      "hour": 15,
+      "rides": 325,
+      "revenue": 18123.25
+    },
+    {
+      "day": "Thursday",
+      "hour": 16,
+      "rides": 334,
+      "revenue": 16860.05
+    },
+    {
+      "day": "Thursday",
+      "hour": 17,
+      "rides": 292,
+      "revenue": 14516.01
+    },
+    {
+      "day": "Thursday",
+      "hour": 18,
+      "rides": 316,
+      "revenue": 16735.52
+    },
+    {
+      "day": "Thursday",
+      "hour": 19,
+      "rides": 310,
+      "revenue": 15747.91
+    },
+    {
+      "day": "Thursday",
+      "hour": 20,
+      "rides": 333,
+      "revenue": 17190.43
+    },
+    {
+      "day": "Thursday",
+      "hour": 21,
+      "rides": 316,
+      "revenue": 15278.56
+    },
+    {
+      "day": "Thursday",
+      "hour": 22,
+      "rides": 331,
+      "revenue": 17313.7
+    },
+    {
+      "day": "Thursday",
+      "hour": 23,
+      "rides": 315,
+      "revenue": 16059.25
+    },
+    {
+      "day": "Friday",
+      "hour": 0,
+      "rides": 313,
+      "revenue": 17408.67
+    },
+    {
+      "day": "Friday",
+      "hour": 1,
+      "rides": 342,
+      "revenue": 16440.6
+    },
+    {
+      "day": "Friday",
+      "hour": 2,
+      "rides": 324,
+      "revenue": 18200.27
+    },
+    {
+      "day": "Friday",
+      "hour": 3,
+      "rides": 335,
+      "revenue": 17329.67
+    },
+    {
+      "day": "Friday",
+      "hour": 4,
+      "rides": 313,
+      "revenue": 15501.04
+    },
+    {
+      "day": "Friday",
+      "hour": 5,
+      "rides": 310,
+      "revenue": 14660.76
+    },
+    {
+      "day": "Friday",
+      "hour": 6,
+      "rides": 331,
+      "revenue": 16418.26
+    },
+    {
+      "day": "Friday",
+      "hour": 7,
+      "rides": 313,
+      "revenue": 15127.21
+    },
+    {
+      "day": "Friday",
+      "hour": 8,
+      "rides": 326,
+      "revenue": 16650.75
+    },
+    {
+      "day": "Friday",
+      "hour": 9,
+      "rides": 314,
+      "revenue": 15919.12
+    },
+    {
+      "day": "Friday",
+      "hour": 10,
+      "rides": 315,
+      "revenue": 17025.65
+    },
+    {
+      "day": "Friday",
+      "hour": 11,
+      "rides": 331,
+      "revenue": 16508.67
+    },
+    {
+      "day": "Friday",
+      "hour": 12,
+      "rides": 305,
+      "revenue": 15583.46
+    },
+    {
+      "day": "Friday",
+      "hour": 13,
+      "rides": 335,
+      "revenue": 17131.14
+    },
+    {
+      "day": "Friday",
+      "hour": 14,
+      "rides": 343,
+      "revenue": 17739.29
+    },
+    {
+      "day": "Friday",
+      "hour": 15,
+      "rides": 353,
+      "revenue": 17204.13
+    },
+    {
+      "day": "Friday",
+      "hour": 16,
+      "rides": 314,
+      "revenue": 15334.38
+    },
+    {
+      "day": "Friday",
+      "hour": 17,
+      "rides": 283,
+      "revenue": 16630.63
+    },
+    {
+      "day": "Friday",
+      "hour": 18,
+      "rides": 319,
+      "revenue": 15146.59
+    },
+    {
+      "day": "Friday",
+      "hour": 19,
+      "rides": 351,
+      "revenue": 17885.34
+    },
+    {
+      "day": "Friday",
+      "hour": 20,
+      "rides": 311,
+      "revenue": 14699.35
+    },
+    {
+      "day": "Friday",
+      "hour": 21,
+      "rides": 316,
+      "revenue": 15237.86
+    },
+    {
+      "day": "Friday",
+      "hour": 22,
+      "rides": 349,
+      "revenue": 16804.49
+    },
+    {
+      "day": "Friday",
+      "hour": 23,
+      "rides": 356,
+      "revenue": 17984.76
+    },
+    {
+      "day": "Saturday",
+      "hour": 0,
+      "rides": 300,
+      "revenue": 16658.39
+    },
+    {
+      "day": "Saturday",
+      "hour": 1,
+      "rides": 334,
+      "revenue": 15682.68
+    },
+    {
+      "day": "Saturday",
+      "hour": 2,
+      "rides": 339,
+      "revenue": 17379.38
+    },
+    {
+      "day": "Saturday",
+      "hour": 3,
+      "rides": 319,
+      "revenue": 14927.93
+    },
+    {
+      "day": "Saturday",
+      "hour": 4,
+      "rides": 357,
+      "revenue": 18748.48
+    },
+    {
+      "day": "Saturday",
+      "hour": 5,
+      "rides": 326,
+      "revenue": 16034.35
+    },
+    {
+      "day": "Saturday",
+      "hour": 6,
+      "rides": 326,
+      "revenue": 16677.9
+    },
+    {
+      "day": "Saturday",
+      "hour": 7,
+      "rides": 305,
+      "revenue": 14343.23
+    },
+    {
+      "day": "Saturday",
+      "hour": 8,
+      "rides": 317,
+      "revenue": 15087.64
+    },
+    {
+      "day": "Saturday",
+      "hour": 9,
+      "rides": 270,
+      "revenue": 13098.62
+    },
+    {
+      "day": "Saturday",
+      "hour": 10,
+      "rides": 328,
+      "revenue": 16655.71
+    },
+    {
+      "day": "Saturday",
+      "hour": 11,
+      "rides": 329,
+      "revenue": 17477.57
+    },
+    {
+      "day": "Saturday",
+      "hour": 12,
+      "rides": 321,
+      "revenue": 16049.11
+    },
+    {
+      "day": "Saturday",
+      "hour": 13,
+      "rides": 344,
+      "revenue": 18081.54
+    },
+    {
+      "day": "Saturday",
+      "hour": 14,
+      "rides": 293,
+      "revenue": 15111.86
+    },
+    {
+      "day": "Saturday",
+      "hour": 15,
+      "rides": 327,
+      "revenue": 17206.56
+    },
+    {
+      "day": "Saturday",
+      "hour": 16,
+      "rides": 375,
+      "revenue": 19069.17
+    },
+    {
+      "day": "Saturday",
+      "hour": 17,
+      "rides": 275,
+      "revenue": 14300.33
+    },
+    {
+      "day": "Saturday",
+      "hour": 18,
+      "rides": 296,
+      "revenue": 14810.04
+    },
+    {
+      "day": "Saturday",
+      "hour": 19,
+      "rides": 276,
+      "revenue": 14779.51
+    },
+    {
+      "day": "Saturday",
+      "hour": 20,
+      "rides": 307,
+      "revenue": 16877.62
+    },
+    {
+      "day": "Saturday",
+      "hour": 21,
+      "rides": 324,
+      "revenue": 15858.76
+    },
+    {
+      "day": "Saturday",
+      "hour": 22,
+      "rides": 309,
+      "revenue": 16431.34
+    },
+    {
+      "day": "Saturday",
+      "hour": 23,
+      "rides": 343,
+      "revenue": 19352.24
+    },
+    {
+      "day": "Sunday",
+      "hour": 0,
+      "rides": 327,
+      "revenue": 16037.23
+    },
+    {
+      "day": "Sunday",
+      "hour": 1,
+      "rides": 306,
+      "revenue": 14565.35
+    },
+    {
+      "day": "Sunday",
+      "hour": 2,
+      "rides": 362,
+      "revenue": 17784.02
+    },
+    {
+      "day": "Sunday",
+      "hour": 3,
+      "rides": 315,
+      "revenue": 16941.99
+    },
+    {
+      "day": "Sunday",
+      "hour": 4,
+      "rides": 333,
+      "revenue": 17524.33
+    },
+    {
+      "day": "Sunday",
+      "hour": 5,
+      "rides": 366,
+      "revenue": 18156.18
+    },
+    {
+      "day": "Sunday",
+      "hour": 6,
+      "rides": 309,
+      "revenue": 17287.29
+    },
+    {
+      "day": "Sunday",
+      "hour": 7,
+      "rides": 330,
+      "revenue": 18084.82
+    },
+    {
+      "day": "Sunday",
+      "hour": 8,
+      "rides": 325,
+      "revenue": 15556.33
+    },
+    {
+      "day": "Sunday",
+      "hour": 9,
+      "rides": 326,
+      "revenue": 16087.99
+    },
+    {
+      "day": "Sunday",
+      "hour": 10,
+      "rides": 341,
+      "revenue": 17649.67
+    },
+    {
+      "day": "Sunday",
+      "hour": 11,
+      "rides": 309,
+      "revenue": 15746.56
+    },
+    {
+      "day": "Sunday",
+      "hour": 12,
+      "rides": 308,
+      "revenue": 15753.31
+    },
+    {
+      "day": "Sunday",
+      "hour": 13,
+      "rides": 311,
+      "revenue": 15535.68
+    },
+    {
+      "day": "Sunday",
+      "hour": 14,
+      "rides": 303,
+      "revenue": 14692.48
+    },
+    {
+      "day": "Sunday",
+      "hour": 15,
+      "rides": 348,
+      "revenue": 18352.09
+    },
+    {
+      "day": "Sunday",
+      "hour": 16,
+      "rides": 309,
+      "revenue": 15179.9
+    },
+    {
+      "day": "Sunday",
+      "hour": 17,
+      "rides": 361,
+      "revenue": 16657.33
+    },
+    {
+      "day": "Sunday",
+      "hour": 18,
+      "rides": 336,
+      "revenue": 17310.12
+    },
+    {
+      "day": "Sunday",
+      "hour": 19,
+      "rides": 333,
+      "revenue": 15692.89
+    },
+    {
+      "day": "Sunday",
+      "hour": 20,
+      "rides": 349,
+      "revenue": 17610.22
+    },
+    {
+      "day": "Sunday",
+      "hour": 21,
+      "rides": 308,
+      "revenue": 16421.03
+    },
+    {
+      "day": "Sunday",
+      "hour": 22,
+      "rides": 342,
+      "revenue": 17150.18
+    },
+    {
+      "day": "Sunday",
+      "hour": 23,
+      "rides": 335,
+      "revenue": 16164.48
+    }
+  ],
+  "weather_impact": [
+    {
+      "weather": "Storm",
+      "total_bookings": 8835,
+      "cancellation_rate": 34.95,
+      "avg_eta_min": 22.05,
+      "avg_surge": 1.47
+    },
+    {
+      "weather": "Snow",
+      "total_bookings": 8960,
+      "cancellation_rate": 30.1,
+      "avg_eta_min": 16.97,
+      "avg_surge": 1.48
+    },
+    {
+      "weather": "Fog",
+      "total_bookings": 8811,
+      "cancellation_rate": 22.17,
+      "avg_eta_min": 14.04,
+      "avg_surge": 1.47
+    },
+    {
+      "weather": "Rain",
+      "total_bookings": 17841,
+      "cancellation_rate": 21.08,
+      "avg_eta_min": 13.07,
+      "avg_surge": 1.48
+    },
+    {
+      "weather": "Clear",
+      "total_bookings": 26560,
+      "cancellation_rate": 18.16,
+      "avg_eta_min": 9.93,
+      "avg_surge": 1.47
+    }
+  ],
+  "cancellation_reasons": [
+    {
+      "reason": "Driver took too long",
+      "count": 2458,
+      "share_pct": 15.06,
+      "avg_eta_min": 15.13
+    },
+    {
+      "reason": "Unspecified",
+      "count": 2447,
+      "share_pct": 14.99,
+      "avg_eta_min": 15.17
+    },
+    {
+      "reason": "App error",
+      "count": 2348,
+      "share_pct": 14.39,
+      "avg_eta_min": 15.05
+    },
+    {
+      "reason": "Found alternative transport",
+      "count": 2286,
+      "share_pct": 14.01,
+      "avg_eta_min": 15.19
+    },
+    {
+      "reason": "Changed plans",
+      "count": 2270,
+      "share_pct": 13.91,
+      "avg_eta_min": 15.32
+    },
+    {
+      "reason": "Price too high",
+      "count": 2261,
+      "share_pct": 13.85,
+      "avg_eta_min": 15.01
+    },
+    {
+      "reason": "Wrong pickup location",
+      "count": 2251,
+      "share_pct": 13.79,
+      "avg_eta_min": 15.44
+    }
+  ],
+  "payment_methods": [
+    {
+      "payment_method": "Credit Card",
+      "total_revenue_usd": 563992.94,
+      "rides": 11047,
+      "usage_share_pct": 20.2,
+      "avg_tip_when_tipped": 7.3
+    },
+    {
+      "payment_method": "Debit Card",
+      "total_revenue_usd": 563397.03,
+      "rides": 10876,
+      "usage_share_pct": 19.89,
+      "avg_tip_when_tipped": 7.31
+    },
+    {
+      "payment_method": "Wallet",
+      "total_revenue_usd": 555647.75,
+      "rides": 10943,
+      "usage_share_pct": 20.01,
+      "avg_tip_when_tipped": 6.97
+    },
+    {
+      "payment_method": "Corporate",
+      "total_revenue_usd": 548896.52,
+      "rides": 10930,
+      "usage_share_pct": 19.99,
+      "avg_tip_when_tipped": 7.1
+    },
+    {
+      "payment_method": "Cash",
+      "total_revenue_usd": 548355.36,
+      "rides": 10890,
+      "usage_share_pct": 19.91,
+      "avg_tip_when_tipped": 7.14
+    }
+  ]
+}

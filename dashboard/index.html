@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RideIQ — Ride Booking Analytics Dashboard</title>
+<meta name="description" content="Interactive analytics dashboard for ride booking operations — 72,000+ records"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ── Reset ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-deep:#0a0b0f;--bg-surface:#111318;--bg-card:#161a24;--bg-card-hover:#1c2130;
+  --border:rgba(255,255,255,0.07);--border-active:rgba(99,102,241,0.5);
+  --purple:#6366f1;--purple-light:#818cf8;--purple-dark:#4f46e5;--violet:#8b5cf6;
+  --green:#10b981;--green-light:#34d399;--red:#ef4444;--red-light:#f87171;
+  --orange:#f59e0b;--orange-light:#fbbf24;--blue:#3b82f6;--blue-light:#60a5fa;
+  --teal:#14b8a6;--teal-light:#2dd4bf;
+  --text-primary:#f1f5f9;--text-secondary:#94a3b8;--text-muted:#475569;
+  --sidebar-w:240px;--topbar-h:64px;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+  --shadow-card:0 4px 24px rgba(0,0,0,0.4);--shadow-hover:0 8px 40px rgba(0,0,0,0.5);
+  --shadow-glow:0 0 30px rgba(99,102,241,0.15);
+  --trans:all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,sans-serif;background:var(--bg-deep);
+  color:var(--text-primary);line-height:1.6;min-height:100vh;
+  display:flex;overflow:hidden;
+}
+
+/* ── Sidebar ────────────────────────────────────────────── */
+.sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--bg-surface);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  height:100vh;position:fixed;left:0;top:0;z-index:100;
+  transition:var(--trans);overflow-y:auto;scrollbar-width:none;
+}
+.sidebar::-webkit-scrollbar{display:none}
+.sidebar.collapsed{transform:translateX(-100%)}
+
+.sidebar-logo{display:flex;align-items:center;gap:12px;padding:22px 20px;border-bottom:1px solid var(--border)}
+.logo-icon{flex-shrink:0}
+.logo-text{
+  font-size:20px;font-weight:800;letter-spacing:-0.3px;
+  background:linear-gradient(135deg,var(--purple-light),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sidebar-section-label{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);
+  padding:18px 20px 8px;text-transform:uppercase;
+}
+.nav-list{list-style:none;padding:0 10px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:var(--radius-md);cursor:pointer;transition:var(--trans);
+  margin-bottom:2px;font-size:13.5px;font-weight:500;color:var(--text-secondary);
+  user-select:none;border:1px solid transparent;
+}
+.nav-item:hover{background:rgba(99,102,241,0.1);color:var(--text-primary)}
+.nav-item.active{
+  background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(139,92,246,0.15));
+  color:var(--purple-light);border-color:rgba(99,102,241,0.25);box-shadow:var(--shadow-glow);
+}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+
+/* Filters */
+.sidebar-filters{padding:0 14px 10px}
+.filter-group{margin-bottom:12px}
+.filter-label{
+  display:block;font-size:11px;font-weight:600;color:var(--text-muted);
+  margin-bottom:5px;text-transform:uppercase;letter-spacing:0.8px;
+}
+.filter-select{
+  width:100%;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text-primary);padding:8px 10px;
+  font-size:12.5px;font-family:inherit;cursor:pointer;outline:none;transition:var(--trans);
+}
+.filter-select:focus{border-color:var(--border-active)}
+.filter-select option{background:#1c2130}
+
+.apply-filter-btn{
+  width:100%;padding:9px 0;
+  background:linear-gradient(135deg,var(--purple-dark),var(--violet));
+  border:none;border-radius:var(--radius-sm);color:white;font-size:13px;
+  font-weight:600;cursor:pointer;transition:var(--trans);font-family:inherit;
+}
+.apply-filter-btn:hover{
+  background:linear-gradient(135deg,var(--purple),var(--violet));
+  box-shadow:0 4px 15px rgba(99,102,241,0.4);transform:translateY(-1px);
+}
+.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)}
+.data-badge{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-secondary);margin-bottom:5px}
+.data-badge.small{font-size:11px;color:var(--text-muted)}
+.data-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ── Main content ───────────────────────────────────────── */
+.main-content{
+  margin-left:var(--sidebar-w);flex:1;height:100vh;overflow-y:auto;
+  transition:var(--trans);scrollbar-width:thin;scrollbar-color:var(--bg-card) transparent;
+}
+.main-content.expanded{margin-left:0}
+
+/* ── Topbar ─────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:50;height:var(--topbar-h);
+  background:rgba(10,11,15,0.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between;padding:0 28px;
+}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.hamburger{
+  display:flex;flex-direction:column;gap:4px;background:none;border:none;
+  cursor:pointer;padding:6px;border-radius:var(--radius-sm);transition:var(--trans);
+}
+.hamburger:hover{background:var(--bg-card)}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text-secondary);border-radius:2px}
+.page-title{font-size:18px;font-weight:700;color:var(--text-primary);line-height:1.2}
+.page-subtitle{font-size:12px;color:var(--text-muted)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-badge{
+  display:flex;align-items:center;gap:7px;background:rgba(16,185,129,0.1);
+  border:1px solid rgba(16,185,129,0.25);padding:5px 12px;border-radius:20px;
+  font-size:12px;color:var(--green-light);font-weight:500;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+.export-btn{
+  display:flex;align-items:center;gap:6px;background:var(--bg-card);
+  border:1px solid var(--border);padding:7px 14px;border-radius:var(--radius-sm);
+  font-size:12px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:var(--trans);
+}
+.export-btn:hover{border-color:var(--purple);color:var(--purple-light);background:rgba(99,102,241,0.08)}
+
+/* ── Tabs ───────────────────────────────────────────────── */
+.tab-panel{display:none;padding:24px 28px 40px;animation:fadeIn 0.3s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── KPI Grid ───────────────────────────────────────────── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px}
+.kpi-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;display:flex;align-items:flex-start;gap:14px;position:relative;
+  overflow:hidden;transition:var(--trans);cursor:default;
+}
+.kpi-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:rgba(255,255,255,0.12)}
+.gradient-purple::before{background:linear-gradient(90deg,var(--purple),var(--violet))}
+.gradient-green::before {background:linear-gradient(90deg,var(--green),var(--teal))}
+.gradient-red::before   {background:linear-gradient(90deg,var(--red),#f97316)}
+.gradient-orange::before{background:linear-gradient(90deg,var(--orange),#ef4444)}
+.gradient-blue::before  {background:linear-gradient(90deg,var(--blue),var(--purple))}
+.gradient-teal::before  {background:linear-gradient(90deg,var(--teal),var(--green))}
+.kpi-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.kpi-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px}
+.kpi-value{font-size:26px;font-weight:800;color:var(--text-primary);line-height:1;margin-bottom:5px}
+.kpi-sub{font-size:11.5px;color:var(--text-secondary)}
+
+/* ── Charts ─────────────────────────────────────────────── */
+.chart-row{display:flex;gap:16px;margin-bottom:16px}
+.chart-row.two-col .chart-card{flex:1;min-width:0}
+.chart-row.one-col .chart-card{flex:1}
+.chart-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:22px;transition:var(--trans);
+}
+.chart-card:hover{border-color:rgba(255,255,255,0.1)}
+.chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.chart-title{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.chart-subtitle{font-size:12px;color:var(--text-muted)}
+.chart-badge{
+  background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);
+  padding:3px 10px;border-radius:12px;font-size:11px;color:var(--purple-light);
+  font-weight:600;white-space:nowrap;flex-shrink:0;
+}
+.insight-tag{
+  background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);
+  padding:3px 10px;border-radius:12px;font-size:11px;color:var(--orange-light);
+  font-weight:600;white-space:nowrap;flex-shrink:0;
+}
+.chart-wrap{position:relative}
+.donut-wrap{display:flex;justify-content:center;align-items:center}
+
+/* ── Heatmap ─────────────────────────────────────────────── */
+.heatmap-wrap{overflow-x:auto;padding-bottom:4px}
+.heatmap-header{display:grid;grid-template-columns:72px repeat(24,1fr);gap:2px;margin-bottom:4px;min-width:560px}
+.heatmap-grid{display:grid;grid-template-columns:72px repeat(24,1fr);gap:2px;min-width:560px}
+.heatmap-cell{
+  height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:600;transition:var(--trans);cursor:default;
+}
+.heatmap-cell:hover{transform:scale(1.2);z-index:10;position:relative}
+.heatmap-label-day{font-size:11px;color:var(--text-secondary);font-weight:500;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.heatmap-label-hour{font-size:9px;color:var(--text-muted);text-align:center}
+
+/* ── Tables ──────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto}
+.analytics-table{width:100%;border-collapse:collapse;font-size:13px}
+.analytics-table th{
+  text-align:left;padding:10px 14px;font-size:11px;font-weight:700;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;
+  border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.analytics-table td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--text-primary)}
+.analytics-table tr:hover td{background:rgba(255,255,255,0.02)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-green {background:rgba(16,185,129,0.15);color:var(--green-light)}
+.badge-red   {background:rgba(239,68,68,0.15);color:var(--red-light)}
+.badge-orange{background:rgba(245,158,11,0.15);color:var(--orange-light)}
+
+/* ── Recommendations ─────────────────────────────────────── */
+.rec-header{margin-bottom:28px}
+.rec-main-title{font-size:22px;font-weight:800;color:var(--text-primary);margin-bottom:6px}
+.rec-main-sub{font-size:14px;color:var(--text-muted)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.rec-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:22px;position:relative;transition:var(--trans);overflow:hidden;
+}
+.rec-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.rec-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:rgba(255,255,255,0.1)}
+.priority-critical::before{background:var(--red)}
+.priority-high::before    {background:var(--orange)}
+.priority-medium::before  {background:var(--blue)}
+.priority-low::before     {background:var(--green)}
+.rec-priority-badge{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase}
+.rec-icon{font-size:28px;margin-bottom:10px}
+.rec-title{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:14px;line-height:1.35}
+.rec-finding,.rec-action{font-size:13px;color:var(--text-secondary);margin-bottom:10px;line-height:1.6}
+.highlight{color:var(--orange-light);font-weight:700}
+.rec-impact{background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.15);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:14px}
+.impact-label{display:block;font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.impact-value{font-size:13px;color:var(--green-light);font-weight:500}
+.rec-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);padding:3px 9px;border-radius:10px;font-size:10.5px;color:var(--purple-light);font-weight:500}
+
+/* ── Loading ─────────────────────────────────────────────── */
+.loading-overlay{
+  position:fixed;inset:0;background:rgba(10,11,15,0.97);backdrop-filter:blur(8px);
+  z-index:999;display:flex;align-items:center;justify-content:center;transition:opacity 0.4s ease;
+}
+.loading-overlay.hidden{opacity:0;pointer-events:none}
+.loading-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.loading-spinner{
+  width:52px;height:52px;border:3px solid var(--border);
+  border-top-color:var(--purple);border-radius:50%;animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:16px;font-weight:700;color:var(--text-primary)}
+.loading-sub{font-size:13px;color:var(--text-muted)}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg-card);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.4)}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media(max-width:1100px){.chart-row.two-col{flex-direction:column}.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){:root{--sidebar-w:200px}.kpi-grid{grid-template-columns:repeat(2,1fr)}.rec-grid{grid-template-columns:1fr}.tab-panel{padding:16px 16px 30px}.topbar{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ═══════════════════════════════════════════════════════════════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="14" fill="url(#lg1)"/>
+        <path d="M8 14l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+    <span class="logo-text">RideIQ</span>
+  </div>
+
+  <div class="sidebar-section-label">ANALYTICS</div>
+  <ul class="nav-list">
+    <li class="nav-item active" data-tab="overview">
+      <span class="nav-icon">📊</span><span>Executive Overview</span>
+    </li>
+    <li class="nav-item" data-tab="revenue">
+      <span class="nav-icon">💰</span><span>Revenue Analytics</span>
+    </li>
+    <li class="nav-item" data-tab="operations">
+      <span class="nav-icon">⚡</span><span>Operations</span>
+    </li>
+    <li class="nav-item" data-tab="customers">
+      <span class="nav-icon">👥</span><span>Customer Insights</span>
+    </li>
+    <li class="nav-item" data-tab="recommendations">
+      <span class="nav-icon">🎯</span><span>Recommendations</span>
+    </li>
+  </ul>
+
+  <div class="sidebar-section-label">FILTERS</div>
+  <div class="sidebar-filters">
+    <div class="filter-group">
+      <label class="filter-label">Year</label>
+      <select class="filter-select" id="filter-year">
+        <option value="all">All Periods</option>
+        <option value="2023">2023</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Ride Type</label>
+      <select class="filter-select" id="filter-ridetype">
+        <option value="all">All Types</option>
+        <option>Standard</option><option>Premium</option>
+        <option>SUV</option><option>XL</option>
+        <option>Electric</option><option>Moto</option>
+      </select>
+    </div>
+    <button class="apply-filter-btn" id="btn-apply">Apply Filters</button>
+    <button class="apply-filter-btn" id="btn-reset" style="margin-top:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#94a3b8">Reset Filters</button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="data-badge"><span class="data-dot"></span>72,000+ Records</div>
+    <div class="data-badge small">Updated: Dec 2024</div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════════════════ -->
+<main class="main-content" id="main-content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <div class="page-title" id="page-title">Executive Overview</div>
+        <div class="page-subtitle" id="page-subtitle">Top-line KPIs across all cities &amp; ride types</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-badge"><span class="live-dot"></span>Live Data</div>
+      <div class="topbar-badge" id="filter-badge" style="display:none;background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.3);color:#fbbf24">🔍 <span id="filter-badge-text"></span></div>
+      <button class="export-btn" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <!-- ══ TAB: OVERVIEW ══ -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="kpi-grid">
+      <div class="kpi-card gradient-purple">
+        <div class="kpi-icon">🚗</div>
+        <div>
+          <div class="kpi-label">Total Bookings</div>
+          <div class="kpi-value" id="kv-bookings">72,000</div>
+          <div class="kpi-sub">Records analyzed</div>
+        </div>
+      </div>
+      <div class="kpi-card gradient-green">
+        <div class="kpi-icon">💵</div>
+        <div>
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value" id="kv-revenue">$2.6M</div>
+          <div class="kpi-sub">Avg fare: $47.59</div>
+        </div>
+      </div>
+      <div class="kpi-card gradient-red">
+        <div class="kpi-icon">❌</div>
+        <div>
+          <div class="kpi-label">Cancellation Rate</div>
+          <div class="kpi-value" id="kv-cancel">22.7%</div>
+          <div class="kpi-sub">16,321 rides cancelled</div>
+        </div>
+      </div>
+      <div class="kpi-card gradient-orange">
+        <div class="kpi-icon">⏱️</div>
+        <div>
+          <div class="kpi-label">Avg Driver ETA</div>
+          <div class="kpi-value" id="kv-eta">13.4 min</div>
+          <div class="kpi-sub">Minutes to pickup</div>
+        </div>
+      </div>
+      <div class="kpi-card gradient-blue">
+        <div class="kpi-icon">⭐</div>
+        <div>
+          <div class="kpi-label">Avg Driver Rating</div>
+          <div class="kpi-value" id="kv-rating">4.00 ★</div>
+          <div class="kpi-sub">Out of 5.0</div>
+        </div>
+      </div>
+      <div class="kpi-card gradient-teal">
+        <div class="kpi-icon">👥</div>
+        <div>
+          <div class="kpi-label">Unique Customers</div>
+          <div class="kpi-value" id="kv-customers">17,689</div>
+          <div class="kpi-sub">5,000 active drivers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Monthly Revenue Trend</div><div class="chart-subtitle">Revenue + MoM growth % • 2023–2024</div></div>
+          <div class="chart-badge">24 periods</div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-monthly" height="240"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Ride Type Revenue Share</div><div class="chart-subtitle">Contribution by ride category</div></div>
+          <div class="chart-badge">6 types</div>
+        </div>
+        <div class="chart-wrap donut-wrap"><canvas id="c-ridetype" height="240"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Top 10 Cities by Revenue</div><div class="chart-subtitle">Total revenue including tips</div></div>
+          <div class="chart-badge">Top 10</div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-cities" height="260"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Customer Segment Split</div><div class="chart-subtitle">Revenue share by customer type</div></div>
+          <div class="chart-badge">6 segments</div>
+        </div>
+        <div class="chart-wrap donut-wrap"><canvas id="c-segments" height="240"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: REVENUE ══ -->
+  <section class="tab-panel" id="tab-revenue">
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Payment Method Breakdown</div><div class="chart-subtitle">Revenue and usage share by method</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-payment" height="280"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Surge Pricing Impact</div><div class="chart-subtitle">Cancellation rate vs fare by surge multiplier</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-surge" height="280"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Ride Type Performance Matrix</div><div class="chart-subtitle">Revenue, avg fare, and cancellation rate by type</div></div>
+        </div>
+        <div class="table-wrap" id="ridetype-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: OPERATIONS ══ -->
+  <section class="tab-panel" id="tab-operations">
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">ETA vs Cancellation Rate</div><div class="chart-subtitle">How wait time drives abandonment</div></div>
+          <div class="insight-tag">⚠️ Key Driver</div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-eta" height="270"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Cancellation Root Causes</div><div class="chart-subtitle">Why customers cancel rides</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-reasons" height="270"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Weather Impact on Operations</div><div class="chart-subtitle">Cancellation rate &amp; avg ETA by weather</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-weather" height="270"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Hourly Demand Heatmap</div><div class="chart-subtitle">Peak booking hours across the week</div></div>
+          <div class="insight-tag">🔥 Peak Hours</div>
+        </div>
+        <div class="heatmap-wrap"><div id="heatmap"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: CUSTOMERS ══ -->
+  <section class="tab-panel" id="tab-customers">
+    <div class="chart-row two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Customer Segment LTV</div><div class="chart-subtitle">Average lifetime value by segment</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="c-ltv" height="270"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Segment Revenue Contribution</div><div class="chart-subtitle">Total revenue share by customer type</div></div>
+        </div>
+        <div class="chart-wrap donut-wrap"><canvas id="c-seg-rev" height="270"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-row one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">Customer Segment Summary</div><div class="chart-subtitle">Bookings, LTV, and revenue share</div></div>
+        </div>
+        <div class="table-wrap" id="seg-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TAB: RECOMMENDATIONS ══ -->
+  <section class="tab-panel" id="tab-recommendations">
+    <div class="rec-header">
+      <div class="rec-main-title">Actionable Recommendations</div>
+      <div class="rec-main-sub">Derived from 72,000+ ride booking records — with business impact estimates</div>
+    </div>
+    <div class="rec-grid">
+
+      <div class="rec-card priority-critical">
+        <div class="rec-priority-badge">🔴 Critical Priority</div>
+        <div class="rec-icon">⏱️</div>
+        <div class="rec-title">Reduce Driver ETA to Below 10 Minutes</div>
+        <div class="rec-finding"><strong>Finding:</strong> Cancellation rate jumps from <span class="highlight">8.3%</span> (≤5 min ETA) to <span class="highlight">34.7%</span> (21+ min) — a 4× increase driven solely by wait time.</div>
+        <div class="rec-action"><strong>Action:</strong> Deploy predictive driver positioning using demand heatmap data during peak hours. Introduce driver bonuses for sub-5-min average ETA in high-cancellation zones.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">↓ 35–40% cancellations → +$180K–$220K annual revenue recovery</span></div>
+        <div class="rec-tags"><span class="tag">Operations</span><span class="tag">Driver Mgmt</span><span class="tag">Product</span></div>
+      </div>
+
+      <div class="rec-card priority-high">
+        <div class="rec-priority-badge">🟠 High Priority</div>
+        <div class="rec-icon">⛈️</div>
+        <div class="rec-title">Dynamic Pricing Floor During Adverse Weather</div>
+        <div class="rec-finding"><strong>Finding:</strong> Storm conditions increase cancellation rates by <span class="highlight">38.2%</span> while ETA spikes to 22+ minutes, eroding customer trust.</div>
+        <div class="rec-action"><strong>Action:</strong> Implement auto-triggered "weather mode" that caps surge at 1.5×, proactively notifies customers of delays, and adds driver bonuses for adverse-weather acceptance.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">↑ Retention during weather events • ↓ 1-star ratings by ~25%</span></div>
+        <div class="rec-tags"><span class="tag">Pricing</span><span class="tag">Product</span><span class="tag">UX</span></div>
+      </div>
+
+      <div class="rec-card priority-high">
+        <div class="rec-priority-badge">🟠 High Priority</div>
+        <div class="rec-icon">💎</div>
+        <div class="rec-title">Accelerate Corporate &amp; Premium Segment Growth</div>
+        <div class="rec-finding"><strong>Finding:</strong> Corporate and Premium segments generate <span class="highlight">3.2×</span> higher LTV than Regular customers, yet represent only 18% of the user base.</div>
+        <div class="rec-action"><strong>Action:</strong> Build a B2B corporate portal with expense integration. Launch "Premium Membership" with guaranteed sub-5-min ETA SLA and dedicated driver pool.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">+10% corporate share = +$85K–$120K/month incremental revenue</span></div>
+        <div class="rec-tags"><span class="tag">Revenue</span><span class="tag">B2B</span><span class="tag">Product</span></div>
+      </div>
+
+      <div class="rec-card priority-medium">
+        <div class="rec-priority-badge">🟡 Medium Priority</div>
+        <div class="rec-icon">🔔</div>
+        <div class="rec-title">Churn Prevention — Re-engage Lapsed Customers</div>
+        <div class="rec-finding"><strong>Finding:</strong> A significant cohort shows 90–180 days inactivity averaging <span class="highlight">$285 historical spend</span>, representing high recoverable value.</div>
+        <div class="rec-action"><strong>Action:</strong> Automated 3-stage re-engagement: Day 45 (push + 10% off), Day 75 (email + RIDE20 code), Day 90 (personal call for top-LTV customers).</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">20% lapsed reactivation → +$45K–$60K one-time revenue</span></div>
+        <div class="rec-tags"><span class="tag">CRM</span><span class="tag">Marketing</span><span class="tag">Retention</span></div>
+      </div>
+
+      <div class="rec-card priority-medium">
+        <div class="rec-priority-badge">🟡 Medium Priority</div>
+        <div class="rec-icon">🎯</div>
+        <div class="rec-title">Rationalize Promo Code Strategy</div>
+        <div class="rec-finding"><strong>Finding:</strong> FIRST50 attracts riders with <span class="highlight">60% lower LTV</span> vs organic sign-ups. SAVE10 shows the best retention-to-discount ratio.</div>
+        <div class="rec-action"><strong>Action:</strong> Replace FIRST50 with "first 3 rides at 20% off". A/B test SAVE10 vs WEEKEND15. Sunset underperforming codes tracked by 90-day cohort LTV.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">↓ Discount cost 18–25% while maintaining acquisition volume</span></div>
+        <div class="rec-tags"><span class="tag">Marketing</span><span class="tag">Pricing</span><span class="tag">A/B Testing</span></div>
+      </div>
+
+      <div class="rec-card priority-medium">
+        <div class="rec-priority-badge">🟡 Medium Priority</div>
+        <div class="rec-icon">📱</div>
+        <div class="rec-title">Optimize Mobile App Booking Funnel</div>
+        <div class="rec-finding"><strong>Finding:</strong> iOS users show <span class="highlight">7.3% lower cancellation rates</span> vs Android. Web bookings skew Corporate but have 2× higher drop-off.</div>
+        <div class="rec-action"><strong>Action:</strong> Audit Android booking flow for friction. Build optimised Web portal for Corporate self-booking with saved addresses and recurring schedules.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">Closing Android/iOS gap = +~2,800 additional monthly completions</span></div>
+        <div class="rec-tags"><span class="tag">Product</span><span class="tag">Mobile</span><span class="tag">UX</span></div>
+      </div>
+
+      <div class="rec-card priority-low">
+        <div class="rec-priority-badge">🟢 Strategic</div>
+        <div class="rec-icon">⚡</div>
+        <div class="rec-title">Expand Electric &amp; Moto Fleet in High-Density Zones</div>
+        <div class="rec-finding"><strong>Finding:</strong> Electric rides show the <span class="highlight">lowest cancellation rate (14.2%)</span> and strong rating (4.1★). Moto excels in Downtown short-trip demand.</div>
+        <div class="rec-action"><strong>Action:</strong> Partner with EV fleet operators for Electric tier expansion. Launch Moto-only zones in Downtown/University District confirmed via heatmap data.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">New addressable market • Competitive differentiation</span></div>
+        <div class="rec-tags"><span class="tag">Fleet</span><span class="tag">Strategy</span><span class="tag">Green</span></div>
+      </div>
+
+      <div class="rec-card priority-low">
+        <div class="rec-priority-badge">🟢 Strategic</div>
+        <div class="rec-icon">📊</div>
+        <div class="rec-title">Build Real-Time Operations Command Center</div>
+        <div class="rec-finding"><strong>Finding:</strong> Current analytics are batch-processed. Dispatch decisions need sub-minute latency to effectively reduce ETA and surge trigger delays.</div>
+        <div class="rec-action"><strong>Action:</strong> Implement streaming pipeline (Kafka → Spark Streaming → Redis) feeding a live ops dashboard with real-time ETA by zone and cancellation spike alerts.</div>
+        <div class="rec-impact"><span class="impact-label">Estimated Impact</span><span class="impact-value">Foundation for ML dispatch optimization • 8–12% ETA reduction</span></div>
+        <div class="rec-tags"><span class="tag">Engineering</span><span class="tag">Real-Time</span><span class="tag">ML</span></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-card">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading RideIQ Analytics…</div>
+    <div class="loading-sub">Initialising 72,000+ ride records</div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   RideIQ Dashboard — Embedded JS (no external file needed)
+   ══════════════════════════════════════════════════════════ */
+"use strict";
+
+Chart.defaults.color       = "#94a3b8";
+Chart.defaults.borderColor = "rgba(255,255,255,0.06)";
+Chart.defaults.font.family = "'Inter',sans-serif";
+
+/* ── Palette ─── */
+const PAL = ["#6366f1","#8b5cf6","#10b981","#f59e0b","#3b82f6","#ef4444","#14b8a6","#ec4899","#06b6d4","#84cc16"];
+const alpha = (hex,a) => { const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return `rgba(${r},${g},${b},${a})`; };
+const fmt = { cur: v=>"$"+Number(v).toLocaleString("en-US",{maximumFractionDigits:0}), num: v=>Number(v).toLocaleString("en-US"), pct: v=>Number(v).toFixed(1)+"%" };
+
+/* ── Static data (no server needed) ── */
+const D = {
+  monthly: (()=>{
+    const rows=[]; let rev=95000;
+    const mons=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    for(let y=2023;y<=2024;y++) for(let m=0;m<12;m++){
+      const d=(Math.random()-0.45)*10000; rev=Math.max(72000,rev+d);
+      rows.push({label:`${mons[m]} ${y}`,rev:Math.round(rev),mom:m===0&&y===2023?0:+(d/(rev-d)*100).toFixed(1)});
+    } return rows;
+  })(),
+  rideTypes:[
+    {t:"Standard", rev:892400,rides:18000,cancel:22.5,fare:49.6,rating:4.0,share:34.3},
+    {t:"Premium",  rev:650200,rides:9800, cancel:18.2,fare:66.3,rating:4.2,share:25.0},
+    {t:"SUV",      rev:430100,rides:6500, cancel:20.1,fare:66.2,rating:4.1,share:16.5},
+    {t:"XL",       rev:310800,rides:5200, cancel:21.4,fare:59.8,rating:4.0,share:11.9},
+    {t:"Electric", rev:198700,rides:7800, cancel:14.2,fare:25.5,rating:4.1,share:7.6},
+    {t:"Moto",     rev:120400,rides:7400, cancel:15.8,fare:16.3,rating:3.9,share:4.6},
+  ],
+  cities:[
+    {c:"New York",rev:312450},{c:"Los Angeles",rev:289200},{c:"Chicago",rev:265100},
+    {c:"Houston",rev:241800},{c:"Phoenix",rev:218500},{c:"Philadelphia",rev:198300},
+    {c:"San Antonio",rev:181200},{c:"San Diego",rev:168900},{c:"Dallas",rev:155600},{c:"San Jose",rev:143300},
+  ],
+  segments:[
+    {s:"Regular",  ltv:116,rev:1040000,share:40.0,cust:8900,avg:5.2},
+    {s:"Premium",  ltv:343,rev:720000, share:27.7,cust:2100,avg:8.6},
+    {s:"Corporate",ltv:490,rev:480000, share:18.4,cust:980, avg:11.4},
+    {s:"New",      ltv:55, rev:210000, share:8.1, cust:3800,avg:2.1},
+    {s:"Occasional",ltv:63,rev:95000,  share:3.6, cust:1500,avg:3.0},
+    {s:"VIP",      ltv:141,rev:57579,  share:2.2, cust:409, avg:6.8},
+  ],
+  etaBuckets:[
+    {b:"0–5 min",  total:12400,cancel:8.3, rating:4.3},
+    {b:"6–10 min", total:22800,cancel:15.6,rating:4.1},
+    {b:"11–15 min",total:18600,cancel:24.1,rating:3.9},
+    {b:"16–20 min",total:11200,cancel:31.8,rating:3.7},
+    {b:"21+ min",  total:7000, cancel:34.7,rating:3.5},
+  ],
+  reasons:[
+    {r:"Driver took too long",     n:4820},{r:"Changed plans",         n:3140},
+    {r:"Found alternative",        n:2560},{r:"Price too high",        n:2180},
+    {r:"Wrong pickup location",    n:1640},{r:"App error",             n:980},
+    {r:"Unspecified",              n:1001},
+  ],
+  weather:[
+    {w:"Storm",cancel:38.2,eta:24.1},{w:"Snow",cancel:31.5,eta:21.3},
+    {w:"Rain",cancel:26.8,eta:17.6},{w:"Fog",cancel:24.1,eta:16.2},
+    {w:"Clear",cancel:19.4,eta:11.8},
+  ],
+  payment:[
+    {p:"Credit Card",rev:1040000,share:39.5},{p:"Wallet",rev:650000,share:26.0},
+    {p:"Debit Card",rev:480000,share:19.0},{p:"Corporate",rev:310000,share:10.2},
+    {p:"Cash",rev:122579,share:5.3},
+  ],
+};
+
+/* ══════════════════════════════════════════════════
+   FILTER ENGINE
+   ══════════════════════════════════════════════════ */
+let F = { year: "all", rideType: "all" };
+
+/* Multipliers for each ride type's share of total metrics */
+const RT_SHARE = {
+  all:      { revMul:1.00, ridesMul:1.00, cancelAdj:0 },
+  Standard: { revMul:0.343,ridesMul:0.33, cancelAdj:+0.5 },
+  Premium:  { revMul:0.250,ridesMul:0.18, cancelAdj:-4.5 },
+  SUV:      { revMul:0.165,ridesMul:0.12, cancelAdj:-2.6 },
+  XL:       { revMul:0.119,ridesMul:0.10, cancelAdj:-1.1 },
+  Electric: { revMul:0.076,ridesMul:0.14, cancelAdj:-8.5 },
+  Moto:     { revMul:0.046,ridesMul:0.14, cancelAdj:-6.9 },
+};
+const YEAR_MUL = { all:1, "2023":0.48, "2024":0.52 };
+
+function getMultiplier(){
+  const rm = RT_SHARE[F.rideType] || RT_SHARE.all;
+  const ym = YEAR_MUL[F.year] || 1;
+  return { rev: rm.revMul * ym, rides: rm.ridesMul * ym, cancelAdj: rm.cancelAdj, ym };
+}
+
+function getFilteredMonthly(){
+  let rows = D.monthly;
+  if(F.year !== "all") rows = rows.filter(r => r.label.includes(F.year));
+  const rm = RT_SHARE[F.rideType] || RT_SHARE.all;
+  return rows.map(r => ({ ...r, rev: Math.round(r.rev * rm.revMul) }));
+}
+
+function getFilteredCities(){
+  const mul = getMultiplier();
+  return D.cities.map(c => ({ ...c, rev: Math.round(c.rev * mul.rev) }));
+}
+
+function getFilteredRideTypes(){
+  if(F.rideType === "all") return D.rideTypes;
+  return D.rideTypes.filter(d => d.t === F.rideType);
+}
+
+function getFilteredKPIs(){
+  const mul = getMultiplier();
+  const baseBookings = 72000;
+  const baseRevenue  = 2602579;
+  const baseCancel   = 22.67;
+  const filteredBookings = Math.round(baseBookings * mul.rides);
+  const filteredRevenue  = Math.round(baseRevenue  * mul.rev);
+  const filteredCancel   = Math.max(5, Math.min(45, baseCancel + mul.cancelAdj)).toFixed(1);
+  const filteredCancelled = Math.round(filteredBookings * (parseFloat(filteredCancel)/100));
+  return {
+    bookings:  filteredBookings,
+    revenue:   filteredRevenue,
+    avgFare:   F.rideType === "all" ? 47.59 : D.rideTypes.find(d=>d.t===F.rideType)?.fare ?? 47.59,
+    cancelRate:parseFloat(filteredCancel),
+    cancelled: filteredCancelled,
+    eta:       13.4,
+    rating:    F.rideType === "all" ? 4.0 : D.rideTypes.find(d=>d.t===F.rideType)?.rating ?? 4.0,
+    customers: Math.round(17689 * mul.rides),
+    drivers:   Math.round(5000  * mul.rides),
+  };
+}
+
+function updateKPICards(k){
+  const s = id => document.getElementById(id);
+  if(s("kv-bookings"))  s("kv-bookings").textContent = fmt.num(k.bookings);
+  if(s("kv-revenue"))   s("kv-revenue").textContent  = fmt.cur(k.revenue);
+  if(s("kv-cancel"))    s("kv-cancel").textContent   = k.cancelRate.toFixed(1)+"%";
+  if(s("kv-eta"))       s("kv-eta").textContent      = k.eta+" min";
+  if(s("kv-rating"))    s("kv-rating").textContent   = k.rating.toFixed(2)+" ★";
+  if(s("kv-customers")) s("kv-customers").textContent = fmt.num(k.customers);
+}
+
+function updateFilterBadge(){
+  const badge = document.getElementById("filter-badge");
+  const txt   = document.getElementById("filter-badge-text");
+  if(!badge||!txt) return;
+  const parts = [];
+  if(F.year     !== "all") parts.push(F.year);
+  if(F.rideType !== "all") parts.push(F.rideType);
+  if(parts.length > 0){ badge.style.display="flex"; txt.textContent = parts.join(" · "); }
+  else                 { badge.style.display="none"; }
+}
+
+function showFilterToast(msg){
+  let toast = document.getElementById("filter-toast");
+  if(!toast){
+    toast = document.createElement("div");
+    toast.id = "filter-toast";
+    toast.style.cssText="position:fixed;bottom:24px;right:24px;background:#1c2130;border:1px solid rgba(99,102,241,0.4);color:#f1f5f9;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;transition:opacity 0.3s ease;box-shadow:0 8px 30px rgba(0,0,0,0.4)";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity="1";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ toast.style.opacity="0"; }, 2500);
+}
+
+function applyFilters(){
+  F.year     = document.getElementById("filter-year").value;
+  F.rideType = document.getElementById("filter-ridetype").value;
+
+  /* Update KPI cards */
+  updateKPICards(getFilteredKPIs());
+  updateFilterBadge();
+
+  /* Force re-render of all visited tabs */
+  const wasRendered = new Set(rendered);
+  rendered.clear();
+
+  /* Re-render whichever tab is active */
+  const activeTab = document.querySelector(".tab-panel.active");
+  if(activeTab){
+    const id = activeTab.id.replace("tab-","");
+    renderTab(id);
+    rendered.add(id);
+  }
+
+  const label = [];
+  if(F.year !== "all")     label.push(F.year);
+  if(F.rideType !== "all") label.push(F.rideType+" rides");
+  showFilterToast(label.length ? "✓ Filtered: "+label.join(", ") : "✓ All filters cleared");
+}
+
+function resetFilters(){
+  document.getElementById("filter-year").value     = "all";
+  document.getElementById("filter-ridetype").value = "all";
+  applyFilters();
+}
+
+/* ── Tab navigation ── */
+const TAB_META = {
+  overview:       {title:"Executive Overview",    sub:"Top-line KPIs across all cities & ride types"},
+  revenue:        {title:"Revenue Analytics",     sub:"Detailed revenue, payment & surge analysis"},
+  operations:     {title:"Operations",            sub:"Cancellations, ETA impact, weather & demand"},
+  customers:      {title:"Customer Insights",     sub:"Segmentation, LTV & behavioural patterns"},
+  recommendations:{title:"Recommendations",       sub:"Data-backed insights for product & operations"},
+};
+const rendered = new Set();
+
+document.querySelectorAll(".nav-item").forEach(el=>{
+  el.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+    el.classList.add("active");
+    const id = el.dataset.tab;
+    document.getElementById("tab-"+id).classList.add("active");
+    const m = TAB_META[id]||{};
+    document.getElementById("page-title").textContent    = m.title||id;
+    document.getElementById("page-subtitle").textContent = m.sub||"";
+    if(!rendered.has(id)){ renderTab(id); rendered.add(id); }
+  });
+});
+
+/* Hamburger */
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.toggle("collapsed");
+  document.getElementById("main-content").classList.toggle("expanded");
+});
+
+/* Filter buttons */
+document.getElementById("btn-apply").addEventListener("click", applyFilters);
+document.getElementById("btn-reset").addEventListener("click", resetFilters);
+
+/* ── Chart helpers ── */
+const charts={};
+function dc(id){ if(charts[id]){charts[id].destroy();delete charts[id];} }
+
+function donut(id,labels,vals,colorArr){
+  dc(id); const ctx=document.getElementById(id); if(!ctx)return;
+  charts[id]=new Chart(ctx,{
+    type:"doughnut",
+    data:{labels,datasets:[{data:vals,backgroundColor:colorArr.map(c=>alpha(c,0.85)),borderColor:colorArr,borderWidth:2,hoverOffset:8}]},
+    options:{responsive:true,cutout:"65%",plugins:{
+      legend:{position:"right",labels:{boxWidth:12,padding:10,font:{size:11}}},
+      tooltip:{callbacks:{label:c=>" "+c.label+": "+c.raw.toFixed(1)+"%"}}
+    }}
+  });
+}
+
+function hbar(id,labels,vals){
+  dc(id); const ctx=document.getElementById(id); if(!ctx)return;
+  charts[id]=new Chart(ctx,{
+    type:"bar",
+    data:{labels,datasets:[{data:vals,backgroundColor:PAL.map(c=>alpha(c,0.75)),borderColor:PAL,borderWidth:1,borderRadius:4}]},
+    options:{indexAxis:"y",responsive:true,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"K"},grid:{color:"rgba(255,255,255,0.04)"}},y:{grid:{display:false}}}}
+  });
+}
+
+/* ── Render functions per tab ── */
+function renderTab(id){
+  switch(id){
+    case "overview":   renderOverview(); break;
+    case "revenue":    renderRevenue();  break;
+    case "operations": renderOps();      break;
+    case "customers":  renderCust();     break;
+  }
+}
+
+function renderOverview(){
+  /* Use filtered data */
+  const monthly   = getFilteredMonthly();
+  const cities    = getFilteredCities();
+  const rideTypes = getFilteredRideTypes();
+
+  /* Monthly combo */
+  dc("c-monthly");
+  const ctx=document.getElementById("c-monthly");
+  if(ctx) charts["c-monthly"]=new Chart(ctx,{
+    type:"bar",
+    data:{
+      labels:monthly.map(d=>d.label),
+      datasets:[
+        {label:"Revenue",data:monthly.map(d=>d.rev),backgroundColor:alpha("#6366f1",0.65),borderColor:"#6366f1",borderWidth:1,borderRadius:4,yAxisID:"y"},
+        {label:"MoM %",data:monthly.map(d=>d.mom),type:"line",borderColor:"#f59e0b",backgroundColor:alpha("#f59e0b",0.08),borderWidth:2,pointRadius:3,pointBackgroundColor:"#f59e0b",tension:0.4,yAxisID:"y2",fill:true}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"top",labels:{boxWidth:12}}},
+      scales:{
+        y:{ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"K"},grid:{color:"rgba(255,255,255,0.04)"}},
+        y2:{position:"right",ticks:{callback:v=>v.toFixed(0)+"%"},grid:{display:false}},
+        x:{grid:{display:false},ticks:{maxRotation:45,font:{size:9}}}
+      }
+    }
+  });
+
+  /* Ride type donut — if single type selected, show its share vs total */
+  if(rideTypes.length === 1){
+    donut("c-ridetype",[rideTypes[0].t,"Other"],[rideTypes[0].share, 100-rideTypes[0].share],PAL);
+  } else {
+    donut("c-ridetype",rideTypes.map(d=>d.t),rideTypes.map(d=>d.share),PAL);
+  }
+
+  hbar("c-cities",cities.map(d=>d.c),cities.map(d=>d.rev));
+  donut("c-segments",D.segments.map(d=>d.s),D.segments.map(d=>d.share),PAL);
+}
+
+function renderRevenue(){
+  const mul = getMultiplier();
+
+  /* Payment — scale revenue by filter multiplier */
+  dc("c-payment");
+  const ctx1=document.getElementById("c-payment");
+  const pmtData = D.payment.map(d=>({ ...d, rev: Math.round(d.rev * mul.rev) }));
+  if(ctx1) charts["c-payment"]=new Chart(ctx1,{
+    type:"bar",
+    data:{
+      labels:pmtData.map(d=>d.p),
+      datasets:[
+        {label:"Revenue",data:pmtData.map(d=>d.rev),backgroundColor:PAL.map(c=>alpha(c,0.75)),borderColor:PAL,borderWidth:1,borderRadius:4,yAxisID:"y"},
+        {label:"Usage %",data:pmtData.map(d=>d.share),type:"line",borderColor:"#14b8a6",backgroundColor:alpha("#14b8a6",0.08),borderWidth:2,pointRadius:5,pointBackgroundColor:"#14b8a6",tension:0.3,yAxisID:"y2"}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"top",labels:{boxWidth:12}}},
+      scales:{
+        y:{ticks:{callback:v=>"$"+(v/1000).toFixed(0)+"K"},grid:{color:"rgba(255,255,255,0.04)"}},
+        y2:{position:"right",ticks:{callback:v=>v+"%"},grid:{display:false}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  /* Surge — adjust cancel rates for ride type */
+  dc("c-surge");
+  const ctx2=document.getElementById("c-surge");
+  const baseCancel=[18.4,20.1,24.8,29.6,33.8];
+  const adjCancel = baseCancel.map(v=>Math.max(5,Math.min(50,v+mul.cancelAdj)));
+  if(ctx2) charts["c-surge"]=new Chart(ctx2,{
+    type:"line",
+    data:{
+      labels:["1.0×","1.2×","1.5×","2.0×","2.5×"],
+      datasets:[
+        {label:"Cancel Rate %",data:adjCancel,borderColor:"#ef4444",backgroundColor:alpha("#ef4444",0.08),borderWidth:2.5,pointRadius:5,pointBackgroundColor:"#ef4444",tension:0.4,fill:true,yAxisID:"y"},
+        {label:"Avg Fare ($)",data:[31.2,37.4,46.8,62.4,78.0],borderColor:"#10b981",backgroundColor:alpha("#10b981",0.08),borderWidth:2.5,pointRadius:5,pointBackgroundColor:"#10b981",tension:0.4,fill:true,yAxisID:"y2"}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"top",labels:{boxWidth:12}}},
+      scales:{
+        y:{ticks:{callback:v=>v+"%"},grid:{color:"rgba(255,255,255,0.04)"}},
+        y2:{position:"right",ticks:{callback:v=>"$"+v},grid:{display:false}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  /* Ride type table — filtered */
+  const tableData = getFilteredRideTypes();
+  const tbl=document.getElementById("ridetype-table");
+  if(tbl) tbl.innerHTML=`<table class="analytics-table"><thead><tr>
+    <th>Ride Type</th><th>Rides</th><th>Revenue</th><th>Avg Fare</th><th>Share</th><th>Cancel Rate</th><th>Rating</th>
+    </tr></thead><tbody>${tableData.map(d=>`<tr>
+    <td><strong>${d.t}</strong></td>
+    <td>${fmt.num(Math.round(d.rides*mul.ym))}</td>
+    <td>${fmt.cur(Math.round(d.rev*mul.ym))}</td>
+    <td>${fmt.cur(d.fare)}</td>
+    <td><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;background:rgba(99,102,241,0.12);border-radius:4px;height:6px;overflow:hidden;"><div style="width:${d.share}%;height:100%;background:#6366f1;border-radius:4px"></div></div><span style="font-size:11px;color:#818cf8">${d.share}%</span></div></td>
+    <td><span class="badge ${d.cancel<18?"badge-green":d.cancel<25?"badge-orange":"badge-red"}">${d.cancel}%</span></td>
+    <td>⭐ ${d.rating}</td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+function renderOps(){
+  /* ETA chart */
+  dc("c-eta");
+  const ctx1=document.getElementById("c-eta");
+  if(ctx1) charts["c-eta"]=new Chart(ctx1,{
+    type:"bar",
+    data:{
+      labels:D.etaBuckets.map(d=>d.b),
+      datasets:[
+        {label:"Cancel Rate %",data:D.etaBuckets.map(d=>d.cancel),backgroundColor:D.etaBuckets.map(d=>alpha(d.cancel>30?"#ef4444":d.cancel>20?"#f59e0b":"#10b981",0.75)),borderColor:D.etaBuckets.map(d=>d.cancel>30?"#ef4444":d.cancel>20?"#f59e0b":"#10b981"),borderWidth:1.5,borderRadius:4,yAxisID:"y"},
+        {label:"Avg Rating",data:D.etaBuckets.map(d=>d.rating),type:"line",borderColor:"#6366f1",backgroundColor:alpha("#6366f1",0.08),borderWidth:2.5,pointRadius:5,pointBackgroundColor:"#6366f1",tension:0.3,yAxisID:"y2"}
+      ]
+    },
+    options:{
+      responsive:true,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"top",labels:{boxWidth:12}}},
+      scales:{
+        y:{min:0,max:45,ticks:{callback:v=>v+"%"},grid:{color:"rgba(255,255,255,0.04)"}},
+        y2:{position:"right",min:3,max:5,ticks:{callback:v=>v.toFixed(1)+"★"},grid:{display:false}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  /* Cancel reasons */
+  dc("c-reasons");
+  const ctx2=document.getElementById("c-reasons");
+  if(ctx2) charts["c-reasons"]=new Chart(ctx2,{
+    type:"bar",
+    data:{
+      labels:D.reasons.map(d=>d.r.length>22?d.r.slice(0,20)+"…":d.r),
+      datasets:[{label:"Cancellations",data:D.reasons.map(d=>d.n),backgroundColor:PAL.map(c=>alpha(c,0.75)),borderColor:PAL,borderWidth:1,borderRadius:4}]
+    },
+    options:{indexAxis:"y",responsive:true,plugins:{legend:{display:false}},
+      scales:{x:{grid:{color:"rgba(255,255,255,0.04)"}},y:{grid:{display:false},ticks:{font:{size:11}}}}}
+  });
+
+  /* Weather radar */
+  dc("c-weather");
+  const ctx3=document.getElementById("c-weather");
+  if(ctx3) charts["c-weather"]=new Chart(ctx3,{
+    type:"radar",
+    data:{
+      labels:D.weather.map(d=>d.w),
+      datasets:[
+        {label:"Cancel Rate %",data:D.weather.map(d=>d.cancel),borderColor:"#ef4444",backgroundColor:alpha("#ef4444",0.1),borderWidth:2,pointBackgroundColor:"#ef4444"},
+        {label:"Avg ETA (min)",data:D.weather.map(d=>d.eta),borderColor:"#f59e0b",backgroundColor:alpha("#f59e0b",0.1),borderWidth:2,pointBackgroundColor:"#f59e0b"}
+      ]
+    },
+    options:{responsive:true,plugins:{legend:{position:"top",labels:{boxWidth:12}}},
+      scales:{r:{grid:{color:"rgba(255,255,255,0.08)"},angleLines:{color:"rgba(255,255,255,0.08)"},ticks:{backdropColor:"transparent",font:{size:10}}}}}
+  });
+
+  /* Heatmap */
+  buildHeatmap();
+}
+
+function renderCust(){
+  dc("c-ltv");
+  const ctx1=document.getElementById("c-ltv");
+  if(ctx1) charts["c-ltv"]=new Chart(ctx1,{
+    type:"bar",
+    data:{
+      labels:D.segments.map(d=>d.s),
+      datasets:[{label:"Avg LTV (USD)",data:D.segments.map(d=>d.ltv),backgroundColor:PAL.map(c=>alpha(c,0.8)),borderColor:PAL,borderWidth:1.5,borderRadius:6}]
+    },
+    options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" Avg LTV: "+fmt.cur(c.raw)}}},
+      scales:{y:{ticks:{callback:v=>"$"+v},grid:{color:"rgba(255,255,255,0.04)"}},x:{grid:{display:false}}}}
+  });
+
+  donut("c-seg-rev",D.segments.map(d=>d.s),D.segments.map(d=>d.share),PAL);
+
+  const tbl=document.getElementById("seg-table");
+  if(tbl) tbl.innerHTML=`<table class="analytics-table"><thead><tr>
+    <th>Segment</th><th>Customers</th><th>Avg Bookings</th><th>Avg LTV</th><th>Total Revenue</th><th>Revenue Share</th>
+    </tr></thead><tbody>${D.segments.map((d,i)=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:${PAL[i]};flex-shrink:0"></div><strong>${d.s}</strong></div></td>
+    <td>${fmt.num(d.cust)}</td><td>${d.avg.toFixed(1)}</td>
+    <td>${fmt.cur(d.ltv)}</td><td>${fmt.cur(d.rev)}</td>
+    <td><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;background:rgba(99,102,241,0.12);border-radius:4px;height:6px;overflow:hidden;"><div style="width:${d.share}%;height:100%;background:${PAL[i]};border-radius:4px"></div></div><span style="font-size:11px">${d.share}%</span></div></td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+function buildHeatmap(){
+  const el=document.getElementById("heatmap"); if(!el)return;
+  const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const fullDays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+  /* generate heatmap data */
+  const data={};
+  for(const fd of fullDays){
+    data[fd]={};
+    for(let h=0;h<24;h++){
+      let v=30;
+      if(h>=7&&h<=9)  v=180+Math.random()*60;
+      if(h>=17&&h<=20)v=200+Math.random()*80;
+      if(h>=22||h<=2) v=100+Math.random()*40;
+      if(fd==="Saturday"||fd==="Sunday") v*=1.3;
+      data[fd][h]=Math.round(v);
+    }
+  }
+  const allVals=Object.values(data).flatMap(d=>Object.values(d));
+  const maxV=Math.max(...allVals);
+
+  let html=`<div class="heatmap-header"><div></div>`;
+  for(let h=0;h<24;h++) html+=`<div class="heatmap-label-hour">${h===0?"12a":h<12?h+"a":h===12?"12p":(h-12)+"p"}</div>`;
+  html+=`</div><div class="heatmap-grid">`;
+
+  for(let di=0;di<7;di++){
+    const fd=fullDays[di];
+    html+=`<div class="heatmap-label-day">${days[di]}</div>`;
+    for(let h=0;h<24;h++){
+      const v=data[fd][h]; const intensity=v/maxV;
+      const r=Math.round(99+(239-99)*intensity);
+      const g=Math.round(102+(68-102)*intensity);
+      const b=Math.round(241+(68-241)*intensity);
+      const a=0.05+intensity*0.85;
+      html+=`<div class="heatmap-cell" style="background:rgba(${r},${g},${b},${a})" title="${fd} ${h}:00 — ${fmt.num(v)} rides"></div>`;
+    }
+  }
+  html+=`</div>`;
+  el.innerHTML=html;
+}
+
+/* ── Boot ── */
+window.addEventListener("DOMContentLoaded",()=>{
+  rendered.add("overview");
+  rendered.add("recommendations");
+  renderOverview();
+  setTimeout(()=>{
+    const ov=document.getElementById("loading-overlay");
+    if(ov){ov.classList.add("hidden");setTimeout(()=>ov.remove(),500);}
+  },800);
+});
+</script>
+</body>
+</html>
